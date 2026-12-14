@@ -89,7 +89,7 @@
               {%- else %}
               {% assign nav_label = p.nav_title | default: p.title %}
               <li class="nav-item {% if page.title == p.title %}active{% endif %}">
-                <a class="nav-link" href="{{ p.url | relative_url }}">{{ nav_label }}
+                <a class="nav-link" href="{{ p.nav_url | default: p.url | relative_url }}">{{ nav_label }}
                   {%- if page.title == p.title -%}
                   <span class="sr-only">(current)</span>
                   {%- endif -%}
