@@ -4,5 +4,5 @@ permalink: /cv/
 title: cv
 nav: true
 nav_order: 6
-cv_pdf: /assets/files/CV.pdf
+cv_pdf: CV.pdf
 ---
