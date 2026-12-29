@@ -1,10 +1,11 @@
 ---
 layout: page
-permalink: /siig/
+published: false
+sitemap: false
 title: SIIG
 nav_title: group
 description: Spatial Intelligent and Interaction Group.
-nav: true
+nav: false
 nav_order: 2
 ---
 
