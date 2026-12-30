@@ -10,34 +10,34 @@ nav_order: 2
 areas:
   - name: SLAM
     cn: 同步定位与建图
-    description: Track camera motion and build 3D maps, even in dynamic scenes or low light.
-    completed: ["Vox-Fusion++"]
-    ongoing: ["CUS-SLAM", "AGC-SLAM"]
+    # description: Track camera motion and build 3D maps, even in dynamic scenes or low light.
+    # completed: ["Vox-Fusion++"]
+    # ongoing: ["CUS-SLAM", "AGC-SLAM"]
   - name: Localization
     cn: 定位
-    description: Recognize familiar places across viewpoints and learn new ones without forgetting earlier visits.
-    completed: ["DC-VLAQ"]
-    ongoing: ["VIPeR++", "RLBEV-Loc", "RGB-CVPR", "MM-CVPR", "GSACE-Loc"]
+    # description: Recognize familiar places across viewpoints and learn new ones without forgetting earlier visits.
+    # completed: ["DC-VLAQ"]
+    # ongoing: ["VIPeR++", "RLBEV-Loc", "RGB-CVPR", "MM-CVPR", "GSACE-Loc"]
   - name: Reconstruction
     cn: 三维重建
-    description: Recover 3D geometry across different environments and model how scenes change over time.
-    completed: []
-    ongoing: ["LHF", "AGC-MM"]
+    # description: Recover 3D geometry across different environments and model how scenes change over time.
+    # completed: []
+    # ongoing: ["LHF", "AGC-MM"]
   - name: Representation
     cn: 场景表示
-    description: Study how neural fields and Gaussian primitives represent scenes for autonomous robots.
-    completed: ["CUS-GS"]
-    ongoing: ["CUS-GS++"]
+    # description: Study how neural fields and Gaussian primitives represent scenes for autonomous robots.
+    # completed: ["CUS-GS"]
+    # ongoing: ["CUS-GS++"]
   - name: Interaction
     cn: 交互
-    description: Explore how an agent can choose its next viewpoint to learn more about a scene.
-    completed: []
-    ongoing: ["ActiveGS"]
+    # description: Explore how an agent can choose its next viewpoint to learn more about a scene.
+    # completed: []
+    # ongoing: ["ActiveGS"]
   - name: Other research
     cn: 其他方向
-    description: Explore radar perception, optical flow, in-sensor computing and brain–computer interfaces.
-    completed: []
-    ongoing: []
+    # description: Explore radar perception, optical flow, in-sensor computing and brain–computer interfaces.
+    # completed: []
+    # ongoing: []
 ---
 
 ## About
