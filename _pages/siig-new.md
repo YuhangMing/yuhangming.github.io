@@ -6,7 +6,9 @@ permalink: /siig/
 nav_title: group
 nav: true
 nav_order: 2
-# Papers are read from papers.bib using siig_area and optional siig_name and siig_tags.
+# In papers.bib, siig_featured={true} selects the papers visible before expansion.
+# Use siig_featured={SLAM} to feature only in SLAM and collapse in other areas.
+# Without any selections, show the newest 3 except those marked siig_featured={false}.
 areas:
   - name: SLAM
     cn: 同步定位与建图
@@ -111,9 +113,9 @@ Our primary research areas focus on the intersection of spatial intelligence and
 {% if area.papers.size > 0 %}
 <h4>Publications · {{ area.papers.size }}</h4>
 {% for paper in area.papers %}
-{% if forloop.index == 4 %}<details><summary>Show all {{ area.papers.size }} papers</summary>{% endif %}
+{% if forloop.index0 == area.visible_count %}<details><summary>Show all {{ area.papers.size }} papers</summary>{% endif %}
 <a class="paper" href="{{ paper[2] | escape }}" title="{{ paper[3] | escape }}" target="_blank" rel="noopener"><span class="paper-label"><span>{{ paper[0] | escape }} ↗</span>{% for tag in paper[4] %}<span class="tag {{ tag }}">{{ tag }}</span>{% endfor %}</span><span class="venue">{{ paper[1] | escape }}</span></a>
-{% if forloop.last and forloop.index > 3 %}</details>{% endif %}
+{% if forloop.last and forloop.index > area.visible_count %}</details>{% endif %}
 {% endfor %}
 {% endif %}
 {% if area.completed.size > 0 %}<h4>Completed</h4>{% for item in area.completed %}<span class="chip">{{ item }}</span>{% endfor %}{% endif %}

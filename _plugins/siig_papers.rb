@@ -28,9 +28,19 @@ module SiigPapers
                    "#{site.config['baseurl']}/publications/##{entry.key}"
                end
         order = [-fields[:year].to_i, index]
-        rows << [order, [label, "#{venue} #{fields[:year]}".strip, link, title, tags]]
+        selection = fields[:siig_featured].to_s.downcase.split(/[,;]/).map(&:strip)
+        featured = selection.include?('true') || selection.include?(area['name'].downcase)
+        priority = selection.empty? ? nil : featured
+        rows << [order, priority, [label, "#{venue} #{fields[:year]}".strip, link, title, tags]]
       end
-      area.merge('papers' => rows.sort_by(&:first).map(&:last))
+      # Explicit selections replace the default three newest papers per area.
+      rows.sort_by!(&:first)
+      visible, hidden = rows.partition { |row| row[1] == true }
+      if visible.empty?
+        visible = rows.reject { |row| row[1] == false }.first(3)
+        hidden = rows - visible
+      end
+      area.merge('papers' => (visible + hidden).map(&:last), 'visible_count' => visible.size)
     end
   end
 end
